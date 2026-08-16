@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escola Segura - Conscientização sobre Cyberbullying</title>
+  <style>
+    :root {
+      --bg-color: #f4f6fc;
+      --card-bg: #ffffff;
+      --text-color: #2b2d42;
+      --text-muted: #6c757d;
+      --primary-color: #5a4bda;
+      --primary-hover: #4335b8;
+      --header-bg: linear-gradient(135deg, #5a4bda, #8b5cf6);
+      --header-text: #ffffff;
+      --nav-btn-bg: rgba(255, 255, 255, 0.2);
+      --nav-btn-text: #ffffff;
+      --secondary-color: #e63946;
+      --accent-color: #eeedf8;
+      --border-color: #e2e8f0;
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg-color: #000000;
+      --card-bg: #121212;
+      --text-color: #ffffff;
+      --text-muted: #d0d0d0;
+      --primary-color: #00d4ff;
+      --primary-hover: #80e5ff;
+      --header-bg: #00d4ff;
+      --header-text: #000000;
+      --nav-btn-bg: #000000;
+      --nav-btn-text: #00d4ff;
+      --secondary-color: #ff5555;
+      --accent-color: #1a1a1a;
+      --border-color: #00d4ff;
+    }
+
+    body.font-lg { --font-scale: 1.2; }
+    body.font-xl { --font-scale: 1.4; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .sr-only-link {
+      position: absolute;
+      top: -40px;
+      left: 10px;
+      background: var(--primary-color);
+      color: #ffffff;
+      padding: 8px 12px;
+      z-index: 1000;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .sr-only-link:focus { top: 10px; }
+
+    .a11y-bar {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .a11y-btn {
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      padding: 6px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-btn:hover, .a11y-btn:focus {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      outline: none;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 50px 20px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: var(--header-text);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: var(--header-text);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav a {
+      color: var(--nav-btn-text);
+      background: var(--nav-btn-bg);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover, nav a:focus {
+      background: #ffffff;
+      color: var(--primary-color);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    @media (min-width: 850px) {
+      main {
+        grid-template-columns: 2fr 1fr;
+      }
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .section-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .section-card h2 {
+      color: var(--primary-color);
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    a.law-link {
+      color: var(--primary-color);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      background: var(--accent-color);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-top: 15px;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .video-fallback-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .steps-list li {
+      position: relative;
+      padding-left: 45px;
+      margin-bottom: 15px;
+    }
+
+    .steps-list li::before {
+      counter-increment: step-counter;
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      background-color: var(--primary-color);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .help-box {
+      background-color: var(--accent-color);
+      border-left: 4px solid var(--secondary-color);
+      padding: 15px;
+      margin-top: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .help-box a {
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 50px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#conteudo-principal" class="sr-only-link">Ir para o conteúdo principal</a>
+
+  <aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
+    <span>Acessibilidade:</span>
+    <button type="button" id="btn-contrast" class="a11y-btn">Alto Contraste</button>
+    <button type="button" id="btn-font" class="a11y-btn">Tamanho da Fonte: A</button>
+    <button type="button" id="btn-read" class="a11y-btn">🔊 Ouvir Texto</button>
+  </aside>
+
+  <div class="page-wrapper">
+
+    <header role="banner">
+      <h1>Escola Segura</h1>
+      <p>Juntos contra o Cyberbullying no ambiente escolar e digital.</p>
+      
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="#conceito">Conceito</a></li>
+          <li><a href="#video">Vídeo Explicativo</a></li>
+          <li><a href="#causas">Causas</a></li>
+          <li><a href="#leis">Legislação</a></li>
+          <li><a href="#solucoes">Como Agir</a></li>
+          <li><a href="#ajuda">Ajuda</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+      <section id="conceito" class="section-card">
+        <h2>O que é Cyberbullying?</h2>
+        <p>O <strong>cyberbullying</strong> é a prática de agressões psicológicas, humilhações e intimidações sistemáticas realizadas por meio de redes sociais, mensagens privadas e fóruns virtuais no contexto escolar.</p>
+        
+        <div class="img-container">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" alt="Pessoa utilizando smartphone com foco em telas e privacidade digital.">
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number">1 em cada 2</div>
+            <p>Jovens já sofreram algum tipo de provocação ou agressão virtual.</p>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">24/7</div>
+            <p>A exclusão digital não tem horário para parar sem a devida intervenção.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <section id="causas" class="section-card" style="margin-bottom: 25px;">
+          <h2>Causas Comuns</h2>
+          <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Anonimato:</strong> A falsa sensação de impunidade no ambiente online.</li>
+            <li style="margin-bottom: 10px;"><strong>Busca de Destaque:</strong> Tentativa de validação social pela intimidação.</li>
+            <li><strong>Falta de Empatia:</strong> A distância física reduz a percepção da dor alheia.</li>
+          </ul>
+        </section>
+
+        <section id="leis" class="section-card">
+          <h2>Legislação</h2>
+          <p>O cyberbullying é enquadrado juridicamente no Brasil:</p>
+          <ul style="padding-left: 20px; margin-top: 10px;">
+            <li style="margin-bottom: 10px;">
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm" target="_blank" rel="noopener" class="law-link">Lei 14.811/2024</a>: Inclui o cyberbullying no Código Penal.
+            </li>
+            <li>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm" target="_blank" rel="noopener" class="law-link">Lei 13.185/2015</a>: Institui o Programa de Combate à Intimidação Sistemática.
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <section id="video" class="section-card full-width">
+        <h2>Vídeo Educativo: Entendendo o Cyberbullying</h2>
+        <p>Assista ao material audiovisual de conscientização para turmas e comunidades escolares:</p>
+        
+        <div class="video-container">
+          <iframe 
+            src="https://www.youtube-nocookie.com/embed/M8I-SvrdV0g" 
+            title="YouTube video player - Cyberbullying" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=M8I-SvrdV0g" target="_blank" rel="noopener" class="video-fallback-btn">
+          ▶ Assistir diretamente no YouTube (se o player não carregar)
+        </a>
+      </section>
+
+      <section id="solucoes" class="section-card full-width">
+        <h2>Como Agir e Combater na Escola</h2>
+        <ol class="steps-list">
+          <li><strong>Guarde as evidências:</strong> Faça capturas de tela (prints) de conversas e mensagens.</li>
+          <li><strong>Reporte e Denuncie:</strong> Avise a direção da escola, coordenação ou um adulto de confiança.</li>
+          <li><strong>Corte o ciclo:</strong> Não repasse mensagens ou fotos difamatórias.</li>
+          <li><strong>Apoie a vítima:</strong> Demonstre empatia e ajude a incluir colegas isolados.</li>
+        </ol>
+      </section>
+
+      <section id="ajuda" class="section-card full-width">
+        <h2>Canais de Apoio e Denúncia</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+          <div class="help-box">
+            <h3>SaferNet Brasil</h3>
+            <p>Plataforma para denúncias anônimas e orientação sobre crimes digitais.</p>
+            <p><a href="https://new.safernet.org.br" target="_blank" rel="noopener">Acessar safernet.org.br</a></p>
+          </div>
+          <div class="help-box">
+            <h3>CVV - Valorização da Vida</h3>
+            <p>Apoio emocional gratuito disponível 24 horas por dia.</p>
+            <p>Ligue: <strong>188</strong> ou acesse <a href="https://www.cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer role="contentinfo">
+      <p>&copy; Projeto Educativo de Conscientização e Segurança Digital na Escola.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const btnContrast = document.getElementById('btn-contrast');
+    btnContrast.addEventListener('click', () => {
+      document.body.classList.toggle('high-contrast');
+      btnContrast.classList.toggle('active');
+    });
+
+    const btnFont = document.getElementById('btn-font');
+    let fontState = 0;
+    btnFont.addEventListener('click', () => {
+      document.body.classList.remove('font-lg', 'font-xl');
+      fontState = (fontState + 1) % 3;
+      if (fontState === 1) {
+        document.body.classList.add('font-lg');
+        btnFont.textContent = 'Tamanho da Fonte: A+';
+      } else if (fontState === 2) {
+        document.body.classList.add('font-xl');
+        btnFont.textContent = 'Tamanho da Fonte: A++';
+      } else {
+        btnFont.textContent = 'Tamanho da Fonte: A';
+      }
+    });
+
+    const btnRead = document.getElementById('btn-read');
+    let isReading = false;
+    let synth = window.speechSynthesis;
+
+    btnRead.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        alert('Seu navegador não suporta a função de leitura de voz.');
+        return;
+      }
+      if (isReading) {
+        synth.cancel();
+        isReading = false;
+        btnRead.textContent = '🔊 Ouvir Texto';
+        btnRead.classList.remove('active');
+      } else {
+        const textToRead = document.getElementById('conteudo-principal').innerText;
+        const utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = 'pt-BR';
+        utterance.onend = () => {
+          isReading = false;
+          btnRead.textContent = '🔊 Ouvir Texto';
+          btnRead.classList.remove('active');
+        };
+        synth.speak(utterance);
+        isReading = true;
+        btnRead.textContent = '⏹️ Parar Leitura';
+        btnRead.classList.add('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
